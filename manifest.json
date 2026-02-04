@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Review Summarizer Extension",
+  "version": "1.0.0",
+  "description": "AI Insight panel for Google Maps",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "https://*.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
